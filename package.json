@@ -24,7 +24,7 @@
     "publish": [
       {
         "provider": "github",
-        "owner": "DEIN-GITHUB-NAME",
+        "owner": "collinkochkuh-cmd",
         "repo": "GameCheats"
       }
     ],
