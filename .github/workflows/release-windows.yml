@@ -1,4 +1,4 @@
-contents: write
+ contents: write
 
 jobs:
   build:
@@ -12,10 +12,10 @@ jobs:
         with:
           node-version: 22
 
-      - name: Install
+      - name: Install dependencies
         run: npm install
 
-      - name: Build
+      - name: Build installer
         run: npm run dist
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
