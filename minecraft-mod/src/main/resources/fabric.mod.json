@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "gamecheats",
+  "version": "${version}",
+  "name": "GameCheats Bridge",
+  "description": "Local singleplayer companion bridge for GameCheats.",
+  "environment": "client",
+  "entrypoints": { "client": ["local.gamecheats.GameCheatsClient"] },
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}

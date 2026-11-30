@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GameCheats</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<aside class="sidebar">
+  <div class="brand"><div class="logo">G</div><div><b>GameCheats</b><small>GAME COMPANION</small></div></div>
+  <div class="nav-label">BIBLIOTHEK</div>
+  <button class="nav active"><span>▦</span> Minecraft</button>
+  <button class="nav disabled" title="Kommt später"><span>＋</span> Spiel hinzufügen</button>
+  <div class="side-bottom"><div class="avatar">GC</div><div><b>Lokales Profil</b><small>Version 1.0.0</small></div></div>
+</aside>
+<main>
+<header><div><div class="eyebrow">DEINE SPIELBIBLIOTHEK / MINECRAFT</div><h1>Minecraft</h1><p>Java Edition · Fabric · Singleplayer</p></div><div id="status" class="status off"><i></i><span>Suche Minecraft …</span></div></header>
+<section class="hero"><div><div class="eyebrow">AKTIVES SPIEL</div><h2 id="hero-title">Warte auf Minecraft</h2><p id="hero-desc">Starte Minecraft über den LabyLauncher. Die Verbindung wird automatisch erkannt.</p></div><div class="cube">▧</div></section>
+<div class="notice" id="notice"><b>Verbindung ausstehend</b><span>Installiere zuerst den mitgelieferten Fabric-Mod in deinem Minecraft-Profil.</span></div>
+<div class="section-head"><div><h2>Spieler</h2><p>Funktionen für deine Singleplayer-Welt</p></div><span class="tag">6 FUNKTIONEN</span></div>
+<div class="grid">
+  <article class="cheat"><div><b>Unverwundbar</b><p>Verhindert normalen Spielerschaden.</p></div><label class="switch"><input type="checkbox" data-cheat="invincible"><span></span></label></article>
+  <article class="cheat"><div><b>Hunger einfrieren</b><p>Hunger und Sättigung bleiben erhalten.</p></div><label class="switch"><input type="checkbox" data-cheat="no_hunger"><span></span></label></article>
+  <article class="cheat"><div><b>Fliegen</b><p>Ermöglicht Fliegen im Survival-Modus.</p></div><label class="switch"><input type="checkbox" data-cheat="fly"><span></span></label></article>
+  <article class="cheat"><div><b>Kein Fallschaden</b><p>Ignoriert Fallschaden.</p></div><label class="switch"><input type="checkbox" data-cheat="no_fall"><span></span></label></article>
+  <article class="cheat"><div><b>Schneller laufen</b><p>Erhöht deine Bewegungsgeschwindigkeit.</p></div><label class="switch"><input type="checkbox" data-cheat="speed"><span></span></label></article>
+  <article class="cheat"><div><b>Höher springen</b><p>Erhöht die Sprungkraft.</p></div><label class="switch"><input type="checkbox" data-cheat="jump"><span></span></label></article>
+</div>
+<div class="section-head"><div><h2>Welt</h2><p>Steuere den Ablauf deiner Welt</p></div></div>
+<div class="grid">
+  <article class="cheat"><div><b>Zeit anhalten</b><p>Pausiert den Tageszeit-Fortschritt.</p></div><label class="switch"><input type="checkbox" data-world="freeze_time"><span></span></label></article>
+  <article class="cheat"><div><b>Immer Tag</b><p>Setzt die Weltzeit auf Tag.</p></div><label class="switch"><input type="checkbox" data-world="always_day"><span></span></label></article>
+</div>
+<div class="speed-panel"><div><b>Spielgeschwindigkeit</b><p>Ändert die Geschwindigkeit der Welt (0,5× bis 5×).</p></div><div class="range"><input id="speed" type="range" min=".5" max="5" step=".5" value="1"><strong id="speed-value">1×</strong></div></div>
+<footer>GameCheats läuft lokal auf deinem PC. Es werden keine Daten übertragen.</footer>
+</main><script src="renderer.js"></script>
+<section class="update-panel" aria-label="Programmupdates">
+  <h2>Programm-Updates</h2>
+  <p id="update-message">Updates werden automatisch geprüft, sobald eine veröffentlichte Version verfügbar ist.</p>
+  <button id="update-check" type="button">Jetzt nach Updates suchen</button>
+</section>
+<script>
+  const updateButton = document.getElementById("update-check");
+  const updateMessage = document.getElementById("update-message");
+  updateButton?.addEventListener("click", async () => {
+    updateMessage.textContent = "Suche nach Updates …";
+    const result = await window.gameCheats.checkForUpdates();
+    updateMessage.textContent = result.ok
+      ? (result.updateAvailable ? "Update " + result.version + " wird gesucht/heruntergeladen." : "Du verwendest bereits die aktuelle Version.")
+      : "Update-Prüfung nicht möglich: " + result.error;
+  });
+  window.gameCheats.onUpdateStatus(status => {
+    if (status.state === "available") updateMessage.textContent = "Update " + status.version + " gefunden. Download läuft …";
+    if (status.state === "downloaded") updateMessage.textContent = "Update " + status.version + " geladen. Es wird beim Beenden installiert.";
+    if (status.state === "error") updateMessage.textContent = "Update-Fehler: " + status.message;
+  });
+</script>
+</body></html>
