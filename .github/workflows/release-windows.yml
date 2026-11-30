@@ -1,20 +1,21 @@
+contents: write
+
 jobs:
   build:
     runs-on: windows-latest
-
     steps:
-      - name: Download project
+      - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Setup Node.js
+      - name: Setup Node
         uses: actions/setup-node@v4
         with:
           node-version: 22
 
-      - name: Install dependencies
+      - name: Install
         run: npm install
 
-      - name: Build installer
-        run: npm run dist -- --publish always
+      - name: Build
+        run: npm run dist
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
